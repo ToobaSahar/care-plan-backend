@@ -3,7 +3,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from service import CarePlanService
 from models import CarePlanRequest, CarePlanResponse
 from config import Config
-import uvicorn
 
 app = FastAPI(
     title="Care Plan Generator API",
@@ -82,10 +81,5 @@ async def generate_care_plan_by_id(assessment_id: str):
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Internal server error: {str(e)}")
 
-if __name__ == "__main__":
-    uvicorn.run(
-        "main:app",
-        host=Config.HOST,
-        port=Config.PORT,
-        reload=True
-    )
+# For Vercel deployment, the app is exported without running uvicorn
+# The serverless function will handle the FastAPI app
